@@ -2,6 +2,7 @@ codeunit 50170 "Initialize Pet Data"
 {
     Subtype = Install;
 
+    // Insert Pet types
     local procedure InsertPetTypes()
     var
         PetType: Record "Pet Type";
@@ -20,13 +21,6 @@ codeunit 50170 "Initialize Pet Data"
         InsertPetType('REPTILE', 'Reptile');
     end;
 
-    local procedure InsertPetBreeds()
-    var
-        PetBreed: Record "Pet Breed";
-    begin
-
-    end;
-
     local procedure InsertPetType(Code: Code[20]; Description: Text[100])
     var
         PetType: Record "Pet Type";
@@ -37,7 +31,7 @@ codeunit 50170 "Initialize Pet Data"
         PetType.Insert();
     end;
 
-    local procedure InsertPetBreeds(PetType: Code[20]; Code: Code[20]; Description: Text[100])
+    local procedure InsertPetBreed(PetType: Code[20]; Code: Code[20]; Description: Text[100])
     var
         PetBreed: Record "Pet Breed";
     begin
@@ -46,5 +40,59 @@ codeunit 50170 "Initialize Pet Data"
         PetBreed.Code := Code;
         PetBreed.Description := Description;
         PetBreed.Insert();
+    end;
+
+    // Insert Pet Breeds
+    local procedure InsertPetBreeds()
+    var
+        PetBreed: Record "Pet Breed";
+    begin
+        if not PetBreed.IsEmpty then
+            exit;
+        InsertPetBreed('DOG', 'LABRADOR', 'Labrador');
+        InsertPetBreed('DOG', 'PUG', 'Pug');
+        InsertPetBreed('DOG', 'BEAGLE', 'Beagle');
+        InsertPetBreed('DOG', 'BULLDOG', 'Bulldog');
+        InsertPetBreed('DOG', 'GERMAN_SHEPHERD', 'Labrador');
+        InsertPetBreed('DOG', 'GOLDEN_RETRIEVER', 'Golden Retriever');
+        InsertPetBreed('DOG', 'ROTTWEILER', 'Rottweiler');
+        InsertPetBreed('DOG', 'SHIH_TZU', 'Shih Tzu');
+        InsertPetBreed('DOG', 'SIBERIAN_HUSKY', 'Siberian Husky');
+        InsertPetBreed('DOG', 'Boxer', 'Boxer');
+        InsertPetBreed('DOG', 'DACHSHUND', 'Dachshund');
+        InsertPetBreed('DOG', 'CHIHUAHUA', 'Chihuahua');
+
+        // Cat Breeds
+        InsertPetBreed('CAT', 'SIAMESE', 'Siamese');
+        InsertPetBreed('CAT', 'PERSIAN', 'Persian');
+        InsertPetBreed('CAT', 'RAGDOLL', 'Ragdoll');
+        InsertPetBreed('CAT', 'SPHYNX', 'Sphynx');
+    end;
+
+    local procedure InsertMedicalCondition(Code: Code[20]; Description: text[100])
+    var
+        PetMedicalCondition: Record "Pet Medical Condition";
+    begin
+        PetMedicalCondition.Init();
+        PetMedicalCondition.Code := Code;
+        PetMedicalCondition.Description := Description;
+        PetMedicalCondition.Insert();
+    end;
+
+    local procedure InsertMedicalConditions()
+    var
+        PetMedicalCondition: Record "Pet Medical Condition";
+    begin
+        if not PetMedicalCondition.IsEmpty then
+            exit;
+
+        InsertMedicalCondition('HEALTHY', 'Healthy');
+        InsertMedicalCondition('SICK', 'Sick');
+        InsertMedicalCondition('INJURED', 'Injured');
+        InsertMedicalCondition('DISABLED', 'Disabled');
+        InsertMedicalCondition('PREGNANT', 'Pregnant');
+        InsertMedicalCondition('NEWBORN', 'Newborn');
+        InsertMedicalCondition('ELDERLY', 'Elderly');
+        InsertMedicalCondition('ALERGIC', 'Alergic');
     end;
 }
