@@ -2,6 +2,17 @@ codeunit 50170 "Initialize Pet Data"
 {
     Subtype = Install;
 
+    // Pet Types Adder
+    local procedure InsertPetType(Code: Code[20]; Description: Text[100])
+    var
+        PetType: Record "Pet Type";
+    begin
+        PetType.Init();
+        PetType.Code := Code;
+        PetType.Description := Description;
+        PetType.Insert();
+    end;
+
     // Insert Pet types
     local procedure InsertPetTypes()
     var
@@ -21,16 +32,8 @@ codeunit 50170 "Initialize Pet Data"
         InsertPetType('REPTILE', 'Reptile');
     end;
 
-    local procedure InsertPetType(Code: Code[20]; Description: Text[100])
-    var
-        PetType: Record "Pet Type";
-    begin
-        PetType.Init();
-        PetType.Code := Code;
-        PetType.Description := Description;
-        PetType.Insert();
-    end;
 
+    // Pet Breed Adder
     local procedure InsertPetBreed(PetType: Code[20]; Code: Code[20]; Description: Text[100])
     var
         PetBreed: Record "Pet Breed";
@@ -69,6 +72,7 @@ codeunit 50170 "Initialize Pet Data"
         InsertPetBreed('CAT', 'SPHYNX', 'Sphynx');
     end;
 
+    // Medical Condition Adder
     local procedure InsertMedicalCondition(Code: Code[20]; Description: text[100])
     var
         PetMedicalCondition: Record "Pet Medical Condition";
@@ -79,6 +83,7 @@ codeunit 50170 "Initialize Pet Data"
         PetMedicalCondition.Insert();
     end;
 
+    // Insert Medical Condition 
     local procedure InsertMedicalConditions()
     var
         PetMedicalCondition: Record "Pet Medical Condition";
@@ -94,5 +99,6 @@ codeunit 50170 "Initialize Pet Data"
         InsertMedicalCondition('NEWBORN', 'Newborn');
         InsertMedicalCondition('ELDERLY', 'Elderly');
         InsertMedicalCondition('ALERGIC', 'Alergic');
+        InsertMedicalCondition('OTHER', 'Other');
     end;
 }
